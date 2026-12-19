@@ -51,5 +51,16 @@
     "tsx": "^4.19.0",
     "typescript": "^5.5.4",
     "vitest": "^2.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/helenahelenavanbeek-png/tollgate.git"
+  },
+  "homepage": "https://github.com/helenahelenavanbeek-png/tollgate#readme",
+  "bugs": {
+    "url": "https://github.com/helenahelenavanbeek-png/tollgate/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
