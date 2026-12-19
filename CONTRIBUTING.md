@@ -12,7 +12,7 @@ Welcome to **Tollgate** — the open-source Autonomous AI Agent Scoped-Allowance
 ## Development Setup
 
 ```bash
-git clone https://github.com/helenahelenavanbeek-png/tollgate.git
+git clone https://github.com/tollgate-hq/tollgate.git
 cd tollgate
 npm install
 npm test

@@ -54,11 +54,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/helenahelenavanbeek-png/tollgate.git"
+    "url": "git+https://github.com/tollgate-hq/tollgate.git"
   },
-  "homepage": "https://github.com/helenahelenavanbeek-png/tollgate#readme",
+  "homepage": "https://github.com/tollgate-hq/tollgate#readme",
   "bugs": {
-    "url": "https://github.com/helenahelenavanbeek-png/tollgate/issues"
+    "url": "https://github.com/tollgate-hq/tollgate/issues"
   },
   "publishConfig": {
     "access": "public"

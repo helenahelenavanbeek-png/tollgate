@@ -63,7 +63,7 @@ async function main() {
   }
 
   console.log("\n════════════════════════════════════════════════════════════════════════════════");
-  console.log("✅ ON-CHAIN PIPELINE SETTLED & ANCHORED SUCCESSFULLY!");
+  console.log(result.anchorOutcome?.ok ? "✅ ON-CHAIN PIPELINE SETTLED & RECEIPT ANCHORED!" : "✅ ON-CHAIN PIPELINE SETTLED (receipt anchoring skipped: set AUDIT_TRAIL_TESTNET_URL to enable)");
   console.log("════════════════════════════════════════════════════════════════════════════════");
 }
 

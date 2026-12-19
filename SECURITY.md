@@ -4,7 +4,7 @@
 
 If you discover a security vulnerability in **Tollgate Protocol** (Soroban smart contracts, x402 gateway, scoped-allowance enforcement, or TypeScript SDK), please report it privately rather than opening a public issue:
 
-- **GitHub Private Vulnerability Reporting:** Use the **Security -> Advisories -> New draft security advisory** flow on [`helenahelenavanbeek-png/tollgate`](https://github.com/helenahelenavanbeek-png/tollgate/security/advisories).
+- **GitHub Private Vulnerability Reporting:** Use the **Security -> Advisories -> New draft security advisory** flow on [`tollgate-hq/tollgate`](https://github.com/tollgate-hq/tollgate/security/advisories).
 - **Report privately:** use GitHub's "Report a vulnerability" button on the repository's Security tab.
 
 Please include a minimal reproduction test case, affected file/contract function, and potential impact.

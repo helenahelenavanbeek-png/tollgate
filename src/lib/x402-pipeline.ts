@@ -231,7 +231,7 @@ export function tollgateX402(config: X402PipelineConfig) {
         network: 'Stellar Protocol 30 Mainnet',
         timestamp: Date.now(),
         nonce: Math.random().toString(36).substring(2, 15),
-        docs: 'https://helenahelenavanbeek-png.github.io/tollgate-x402/'
+        docs: 'https://tollgate-hq.github.io/tollgate/'
       };
 
       setHeaderSafe(

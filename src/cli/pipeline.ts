@@ -158,7 +158,9 @@ export async function executeOnChainPipelineSpend(
       ...receiptStage,
     };
   } catch (err) {
-    const errorMsg = err instanceof Error ? err.message : String(err);
+    let errorMsg = err instanceof Error ? err.message : String(err);
+    const codes = (err as { response?: { data?: { extras?: { result_codes?: unknown } } } })?.response?.data?.extras?.result_codes;
+    if (codes) errorMsg += ` | Horizon result_codes: ${JSON.stringify(codes)}`;
     return {
       ok: false,
       grossStroops,

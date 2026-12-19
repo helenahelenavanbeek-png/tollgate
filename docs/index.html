@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tollgate Protocol | Autonomous AI Agent Micro-Settlements on Soroban</title>
-  <meta name="description" content="Autonomous AI Agent Scoped-Allowance & Micro-Settlement Protocol on Stellar & Soroban. Live on Testnet.">
+  <meta name="description" content="Autonomous AI Agent Scoped-Allowance & Micro-Settlement Protocol on Stellar & Soroban. Testnet contract plus an in-browser simulator.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/logo.png">
@@ -512,7 +512,7 @@
   <div class="container">
     <!-- Navbar -->
     <header>
-      <a href="https://helenahelenavanbeek-png.github.io/tollgate/" class="brand">
+      <a href="https://tollgate-hq.github.io/tollgate/" class="brand">
         <img src="assets/logo.png" class="brand-logo-img" alt="Tollgate logo">
         <div>
           <div class="brand-title">Tollgate Protocol</div>
@@ -520,7 +520,7 @@
         <span class="brand-badge">Stellar Soroban</span>
       </a>
       <div class="nav-actions">
-        <a href="https://github.com/helenahelenavanbeek-png/tollgate" target="_blank" class="btn btn-outline">
+        <a href="https://github.com/tollgate-hq/tollgate" target="_blank" class="btn btn-outline">
           ⭐ GitHub
         </a>
         <button id="walletBtn" class="btn btn-stellar">
@@ -606,7 +606,7 @@
       <div class="card">
         <div class="card-header">
           <div class="card-title">
-            <span>⚡</span> Live Micro-Spend Simulator
+            <span>⚡</span> Micro-Spend Simulator (in-browser, no real transactions)
           </div>
           <span class="card-tag" id="networkTag">Testnet: Active</span>
         </div>
@@ -694,13 +694,13 @@
           <td><strong>Emergency Circuit Breaker</strong></td>
           <td>Time-locked Multi-Sig Pause/Drain</td>
           <td>Instant freeze of agent allowance if prompt injection detected</td>
-          <td><a href="https://github.com/helenahelenavanbeek-png/tollgate/blob/main/contracts/tollgate/src/lib.rs" target="_blank" style="color: var(--stellar-cyan);">Source Code ↗</a></td>
+          <td><a href="https://github.com/tollgate-hq/tollgate/blob/main/contracts/tollgate/src/lib.rs" target="_blank" style="color: var(--stellar-cyan);">Source Code ↗</a></td>
         </tr>
         <tr>
           <td><strong>State TTL Rent Keeper</strong></td>
           <td>Automatic Ledger TTL Bumping</td>
           <td>Contract storage immune to Soroban state archival freezing</td>
-          <td><a href="https://github.com/helenahelenavanbeek-png/tollgate/blob/main/src/ttl-keeper.ts" target="_blank" style="color: var(--stellar-cyan);">Keeper Module ↗</a></td>
+          <td><a href="https://github.com/tollgate-hq/tollgate/blob/main/src/lib/ttl-keeper.ts" target="_blank" style="color: var(--stellar-cyan);">Keeper Module ↗</a></td>
         </tr>
       </tbody>
     </table>
@@ -726,7 +726,7 @@
           </button>
         </div>
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <a href="https://smithery.ai/new?url=https://github.com/helenahelenavanbeek-png/tollgate" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; background: #0b1329; border: 1px solid #38bdf8; border-radius: 8px; color: #38bdf8; text-decoration: none; font-size: 0.85rem; font-weight: 600;">
+          <a href="https://smithery.ai/new?url=https://github.com/tollgate-hq/tollgate" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; background: #0b1329; border: 1px solid #38bdf8; border-radius: 8px; color: #38bdf8; text-decoration: none; font-size: 0.85rem; font-weight: 600;">
             🌐 View on Smithery.ai ↗
           </a>
           <a href="https://glama.ai/mcp/servers" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: #a78bfa; text-decoration: none; font-size: 0.85rem; font-weight: 500;">
@@ -743,11 +743,11 @@
             <span>🔮</span> Reflector Oracle On-Chain Dynamic Price Feeds
           </h3>
           <span style="font-size: 0.75rem; padding: 4px 10px; border-radius: 6px; background: rgba(124, 58, 237, 0.15); color: #a78bfa; border: 1px solid rgba(124, 58, 237, 0.3); font-weight: 700;">
-            SOROBAN MAINNET LIVE
+            SIMULATED SAMPLE DATA
           </span>
         </div>
         <p style="color: #94a3b8; font-size: 0.9rem; line-height: 1.6; margin: 0 0 16px 0;">
-          Decentralized price quotes queried directly from Reflector Oracle contract on Soroban. Includes dynamic staleness timer (300s guard) and circuit-breaker auto-trip on &ge; 10% market deviation to protect agents from front-running.
+          Sample values shown for illustration only; this page does not fetch prices. The SDK (<code>reflector-oracle-adapter.ts</code>) can query the Reflector oracle contract on Soroban. It includes dynamic staleness timer (300s guard) and circuit-breaker auto-trip on &ge; 10% market deviation to protect agents from front-running.
         </p>
 
         <!-- Live Feeds Grid -->
@@ -755,22 +755,22 @@
           <div style="background: #0b101b; padding: 14px; border-radius: 10px; border: 1px solid #1e293b;">
             <div style="color: #94a3b8; font-size: 0.8rem;">XLM / USD</div>
             <div style="font-size: 1.25rem; font-weight: 700; color: #00d4b2; margin: 4px 0;">$0.5200</div>
-            <div style="font-size: 0.7rem; color: #22c55e;">● Live & Fresh (Soroban Mainnet)</div>
+            <div style="font-size: 0.7rem; color: #22c55e;">● Sample value (not a live feed)</div>
           </div>
           <div style="background: #0b101b; padding: 14px; border-radius: 10px; border: 1px solid #1e293b;">
             <div style="color: #94a3b8; font-size: 0.8rem;">BTC / USD</div>
             <div style="font-size: 1.25rem; font-weight: 700; color: #f59e0b; margin: 4px 0;">$96,500.00</div>
-            <div style="font-size: 0.7rem; color: #22c55e;">● Live & Fresh (Soroban Mainnet)</div>
+            <div style="font-size: 0.7rem; color: #22c55e;">● Sample value (not a live feed)</div>
           </div>
           <div style="background: #0b101b; padding: 14px; border-radius: 10px; border: 1px solid #1e293b;">
             <div style="color: #94a3b8; font-size: 0.8rem;">ETH / USD</div>
             <div style="font-size: 1.25rem; font-weight: 700; color: #a78bfa; margin: 4px 0;">$3,600.00</div>
-            <div style="font-size: 0.7rem; color: #22c55e;">● Live & Fresh (Soroban Mainnet)</div>
+            <div style="font-size: 0.7rem; color: #22c55e;">● Sample value (not a live feed)</div>
           </div>
           <div style="background: #0b101b; padding: 14px; border-radius: 10px; border: 1px solid #1e293b;">
             <div style="color: #94a3b8; font-size: 0.8rem;">EURC / USD</div>
             <div style="font-size: 1.25rem; font-weight: 700; color: #38bdf8; margin: 4px 0;">$1.0500</div>
-            <div style="font-size: 0.7rem; color: #22c55e;">● Live & Fresh (Soroban Mainnet)</div>
+            <div style="font-size: 0.7rem; color: #22c55e;">● Sample value (not a live feed)</div>
           </div>
         </div>
 
@@ -788,7 +788,7 @@
           Integrated Soroban Testnet Companion Contracts
         </h3>
         <p style="color: #94a3b8; font-size: 0.92rem; line-height: 1.6; margin: 0 0 20px 0;">
-          Tollgate Core Vault v0.2.0 integrates three live Soroban Protocol 30 companion contracts via <code>SorobanContractsClient</code> and MCP tools:
+          Tollgate Core Vault v0.2.0 can talk to three companion Soroban testnet contracts (deployed separately from this repo; see README) via <code>SorobanContractsClient</code> and MCP tools:
         </p>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">
@@ -1323,7 +1323,7 @@
         const txHash = Math.random().toString(16).substring(2, 10);
         addLog(
           "EXECUTE_SPEND",
-          `Agent settled ${netToService.toFixed(4)} XLM to API Provider. (Tx: ${txHash}...)`,
+          `Agent settled ${netToService.toFixed(4)} XLM to API Provider. (simulated id: ${txHash}, no on-chain tx)`,
           `Fee: +${fee.toFixed(6)} XLM (20 bps)`
         );
         showToast(`Settled: ${spendAmount.toFixed(4)} XLM (99.8% to API, 0.2% Treasury)`, "⚡");

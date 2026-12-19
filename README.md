@@ -4,7 +4,7 @@
 
 # Tollgate
 
-[![CI](https://github.com/helenahelenavanbeek-png/tollgate/actions/workflows/ci.yml/badge.svg)](https://github.com/helenahelenavanbeek-png/tollgate/actions/workflows/ci.yml)
+[![CI](https://github.com/tollgate-hq/tollgate/actions/workflows/ci.yml/badge.svg)](https://github.com/tollgate-hq/tollgate/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![TypeScript: Strict](https://img.shields.io/badge/TypeScript-Strict-3178C6.svg)](tsconfig.json)
 
@@ -20,6 +20,34 @@
 2. **Wallet popups break autonomy.** Browser wallets need a human click for every payment.
 3. **Gas makes micropayments impractical** on most chains, while a $0.0025 API call is routine on Stellar.
 4. **Soroban state expires.** Contract storage is archived unless its rent (TTL) is kept topped up.
+
+## Proof on Stellar (testnet)
+
+| Item | Value |
+| :--- | :--- |
+| Tollgate vault contract | [`CCNOW5JLIIRKHEP72REX3C42I3JHI46IBX2GBLKVSN33I3CUGPTPLX52`](https://stellar.expert/explorer/testnet/contract/CCNOW5JLIIRKHEP72REX3C42I3JHI46IBX2GBLKVSN33I3CUGPTPLX52) |
+| Deployed | 2026-12-19, details in [`deployment.testnet.json`](deployment.testnet.json) |
+| Example settled spend (1 XLM, 20 bps fee routed to treasury) | [`ef46dc0eb2c8e08b29a70f478e5d4dd96a9f83d8de81f13706484c27e005f937`](https://stellar.expert/explorer/testnet/tx/ef46dc0eb2c8e08b29a70f478e5d4dd96a9f83d8de81f13706484c27e005f937) |
+
+`npm run pipeline:settle` produces this kind of transaction: a fee-routed XLM payment signed by the agent key. It does not call the vault contract. Receipt anchoring is optional and needs your own audit-trail URL.
+
+The simulator page in `docs/` is an in-browser demo with sample values. It sends no transactions and fetches no live prices.
+
+## Who it is for
+
+Developers who run AI agents that pay for APIs and data. Tollgate gives each agent a capped, expiring, destination-scoped allowance instead of a private key. Stellar fits because fees are tiny, so a $0.0025 call is economical to settle.
+
+## Try it in three commands
+
+```bash
+npm install
+npm test
+npm run demo
+```
+
+## Companion contracts
+
+`src/lib/soroban-contracts.ts` also lists three optional companion testnet contracts (swarm allowance, inference escrow, profit vault). Their source is not in this repository, and the core vault above does not depend on them.
 
 ## How it works
 
@@ -43,7 +71,7 @@
 Requires Node.js 20 or newer. The contract tests also need a Rust toolchain.
 
 ```bash
-git clone https://github.com/helenahelenavanbeek-png/tollgate.git
+git clone https://github.com/tollgate-hq/tollgate.git
 cd tollgate
 npm install
 npm test            # TypeScript tests
@@ -98,7 +126,7 @@ console.log(result.code, result.remainingStroops);
 
 ## MCP server
 
-Add this to `claude_desktop_config.json` or your Cursor MCP settings once the package is published to npm:
+Add this to `claude_desktop_config.json` or your Cursor MCP settings (the package is on npm as `@helenahelenavanbeek-png/tollgate`):
 
 ```json
 {
@@ -111,7 +139,7 @@ Add this to `claude_desktop_config.json` or your Cursor MCP settings once the pa
 }
 ```
 
-Until then, run `npm run build` and point `command` at `node` with `dist/cli/mcp-stdio.js`.
+To run from source instead, run `npm run build` and point `command` at `node` with `dist/cli/mcp-stdio.js`.
 
 Tools exposed:
 
