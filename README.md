@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/logo-horizontal.png" alt="Tollgate" width="520">
+</p>
+
 # Tollgate
 
 [![CI](https://github.com/helenahelenavanbeek-png/tollgate/actions/workflows/ci.yml/badge.svg)](https://github.com/helenahelenavanbeek-png/tollgate/actions/workflows/ci.yml)

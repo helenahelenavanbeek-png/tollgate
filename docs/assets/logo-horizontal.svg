@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" width="1100" height="300" role="img" aria-label="Tollgate">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b101b"/><stop offset="1" stop-color="#14304a"/></linearGradient>
+    <linearGradient id="gate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2af0cd"/><stop offset="1" stop-color="#00a98f"/></linearGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+  </defs>
+  <rect width="1100" height="300" rx="56" fill="#0b101b"/>
+  <g transform="translate(40 40) scale(0.4)">
+    <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+    <path d="M142 388 V236 A114 114 0 0 1 370 236 V388" fill="none" stroke="url(#gate)" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="256" cy="300" r="50" fill="url(#coin)"/>
+    <circle cx="256" cy="300" r="26" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="10"/>
+  </g>
+  <text x="290" y="168" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="108" font-weight="700" fill="#e6f1ff" letter-spacing="-2">Tollgate</text>
+  <text x="294" y="226" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="34" font-weight="500" fill="#00d4b2" letter-spacing="1">Spending accounts for AI agents</text>
+</svg>
