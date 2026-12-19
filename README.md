@@ -23,22 +23,8 @@
 
 ## How it works
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Owner as Owner / Treasury
-    participant Vault as Tollgate Soroban Vault
-    participant Agent as AI Agent
-    participant Service as API / Data Provider
+<img width="914" height="512" alt="image" src="https://github.com/user-attachments/assets/6eb969d0-e7c0-49f9-bbd5-75bf658c71bc" />
 
-    Owner->>Vault: Grant scoped allowance (e.g. 10 USDC, 24h, approved destinations)
-    Vault-->>Agent: Session authorization
-    Agent->>Service: Request
-    Service-->>Agent: Result + invoice (e.g. 0.0025 USDC)
-    Agent->>Vault: Spend request (signed by session key)
-    Vault->>Vault: Check expiry, limits and destination
-    Vault->>Service: Settle payment
-```
 
 ## Features
 
