@@ -10,7 +10,7 @@ async function runDemo() {
   console.log("🚂 TOLLGATE: AUTONOMOUS AI AGENT MICRO-SETTLEMENT PROTOCOL (SOROBAN / STELLAR)");
   console.log("================================================================================");
   console.log("Contract ID:      CCNOW5JLIIRKHEP72REX3C42I3JHI46IBX2GBLKVSN33I3CUGPTPLX52");
-  console.log("Network:          Stellar Testnet (Protocol 29)");
+  console.log("Mode:             LOCAL SANDBOX (in-memory, no on-chain tx). Contract is on Stellar Testnet");
   console.log("Treasury Address: GDAY6BKXN462PT5XOG3KAO3RH6ZW3TSFUIMFAYNA5GIPY7TVT6GH7BXQ");
   console.log("Protocol Fee:     20 bps (0.20% Automated On-Chain Routing)");
   console.log("--------------------------------------------------------------------------------\n");
@@ -32,7 +32,7 @@ async function runDemo() {
   const { result, feeStroops, netStroops } = spend;
 
   if (result.ok) {
-    console.log(`   [SUCCESS] Transaction Authorized on Soroban Execution Engine!`);
+    console.log(`   [SUCCESS] Spend authorized by the Tollgate allowance engine (local sandbox, no on-chain tx)`);
     console.log(`   [Split]   Gross Spend:     $0.4500000 USDC`);
     console.log(`   [Split]   Protocol Fee:    ${feeStroops} stroops (20 bps -> Treasury ${env.treasuryAddress.substring(0, 10)}...)`);
     console.log(`   [Split]   Net to Provider: ${netStroops} stroops`);
@@ -59,7 +59,7 @@ async function runDemo() {
   }
 
   console.log("\n================================================================================");
-  console.log("✅ TOLLGATE DEMO COMPLETED: 100% Deterministic Soroban Settlement Verified!");
+  console.log("✅ TOLLGATE SANDBOX DEMO COMPLETED (local simulation)");
   console.log("================================================================================");
 }
 
