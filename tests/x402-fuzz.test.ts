@@ -64,7 +64,7 @@ type AttackClass =
   | "reorg_or_underpaid";
 
 describe("X402Gateway - Adversarial Fuzzing & Replay Immunity", () => {
-  const merchantWallet = "GAGELLCE7IAOKCKN6DJXV5RQW3GJJN7WDTKLLBKT46HWAEKGAVOMABUY";
+  const merchantWallet = "GDAY6BKXN462PT5XOG3KAO3RH6ZW3TSFUIMFAYNA5GIPY7TVT6GH7BXQ";
   const defaultPayer = "GAMTQVO67WYDPGBFANIHYF2D2N3YIIEFNMJXEVKCRFMJMA2Q5IZXBSAI";
   const defaultPrice = 1000000n; // 0.1 USDC
   let gateway: X402Gateway;

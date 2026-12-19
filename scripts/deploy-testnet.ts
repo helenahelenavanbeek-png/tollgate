@@ -166,7 +166,7 @@ async function main() {
   console.log("==================================================");
 
   // 5. Initialize Contract with Admin, Native XLM SAC Token, Treasury & Protocol Fee
-  const TREASURY_WALLET = "GAGELLCE7IAOKCKN6DJXV5RQW3GJJN7WDTKLLBKT46HWAEKGAVOMABUY";
+  const TREASURY_WALLET = "GDAY6BKXN462PT5XOG3KAO3RH6ZW3TSFUIMFAYNA5GIPY7TVT6GH7BXQ";
   const NATIVE_XLM_SAC = Asset.native().contractId(NETWORK_PASSPHRASE);
   const DEFAULT_FEE_BPS = 20; // 0.20% protocol monetization fee
 

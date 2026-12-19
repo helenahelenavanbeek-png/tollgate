@@ -44,8 +44,8 @@ export function provisionSandbox(
   feeBps = 20
 ): SandboxEnvironment {
   const client = new TollgateClient();
-  const ownerAddress = "GAGELLCE7IAOKCKN6DJXV5RQW3GJJN7WDTKLLBKT46HWAEKGAVOMABUY";
-  const treasuryAddress = "GAGELLCE7IAOKCKN6DJXV5RQW3GJJN7WDTKLLBKT46HWAEKGAVOMABUY";
+  const ownerAddress = "GDAY6BKXN462PT5XOG3KAO3RH6ZW3TSFUIMFAYNA5GIPY7TVT6GH7BXQ";
+  const treasuryAddress = "GDAY6BKXN462PT5XOG3KAO3RH6ZW3TSFUIMFAYNA5GIPY7TVT6GH7BXQ";
   // Placeholder keys in valid Stellar format (no funds, secret discarded) so receipts can validate them.
   const agentKey = "GBWIQK5X7WAY7JTXCE6GSG3KVGEJMROQM2OXF2EEMNDWFQ2SHUY2I47M";
   const now = Math.floor(Date.now() / 1000);

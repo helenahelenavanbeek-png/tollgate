@@ -40,7 +40,7 @@ describe("AgentRegistry - Service Discovery & Capabilities", () => {
       slaLatencyMs: 1000,
     });
 
-    registry.registerService("GAGELLCE7IAOKCKN6DJXV5RQW3GJJN7WDTKLLBKT46HWAEKGAVOMABUY", {
+    registry.registerService("GDAY6BKXN462PT5XOG3KAO3RH6ZW3TSFUIMFAYNA5GIPY7TVT6GH7BXQ", {
       serviceId: "crypto-sentiment",
       name: "Crypto Sentiment Engine",
       description: "Scans Twitter & Discord for Soroban mentions",

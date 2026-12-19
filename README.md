@@ -67,11 +67,11 @@ cd contracts/tollgate && cargo test
 
 ## Configuration
 
-Copy `.env.example` to `.env` and set your own values. The defaults in the code are placeholders.
+Copy `.env.example` to `.env` to override the defaults.
 
 | Variable | Purpose |
 | :--- | :--- |
-| `TREASURY_PUBLIC_KEY` | **Set this to your own wallet.** It receives protocol fees. |
+| `TREASURY_PUBLIC_KEY` | Wallet that receives protocol fees (defaults to the address in the code). |
 | `CONTRACT_ID` | Your deployed Tollgate contract. |
 | `STELLAR_NETWORK`, `HORIZON_URL`, `SOROBAN_RPC_URL` | Network endpoints (testnet by default). |
 | `AUDIT_TRAIL_TESTNET_URL`, `AUDIT_TRAIL_MAINNET_URL`, `RECEIPT_VERIFY_URL` | Your own receipt-anchoring service (optional, see below). |

@@ -14,8 +14,8 @@ describe("Tollgate CLI & Sandbox Provisioner", () => {
   it("should provision a sandbox session with active allowance and proper defaults", () => {
     const env = provisionSandbox("Test-Agent-X", "100.00", 25);
     expect(env.agent.name).toBe("Test-Agent-X");
-    expect(env.ownerAddress).toBe("GAGELLCE7IAOKCKN6DJXV5RQW3GJJN7WDTKLLBKT46HWAEKGAVOMABUY");
-    expect(env.treasuryAddress).toBe("GAGELLCE7IAOKCKN6DJXV5RQW3GJJN7WDTKLLBKT46HWAEKGAVOMABUY");
+    expect(env.ownerAddress).toBe("GDAY6BKXN462PT5XOG3KAO3RH6ZW3TSFUIMFAYNA5GIPY7TVT6GH7BXQ");
+    expect(env.treasuryAddress).toBe("GDAY6BKXN462PT5XOG3KAO3RH6ZW3TSFUIMFAYNA5GIPY7TVT6GH7BXQ");
     expect(env.protocolFeeBps).toBe(25);
     expect(env.allowance.active).toBe(true);
     expect(env.allowance.maxStroops).toBe(1000000000n);

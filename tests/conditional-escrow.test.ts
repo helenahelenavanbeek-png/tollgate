@@ -5,7 +5,7 @@ import { ProofOfTaskSubmission } from "../src/types.js";
 describe("ConditionalEscrowManager - Decentralized Proof-of-Task Settlement", () => {
   let escrow: ConditionalEscrowManager;
   const payer = "GAMTQVO67WYDPGBFANIHYF2D2N3YIIEFNMJXEVKCRFMJMA2Q5IZXBSAI";
-  const worker = "GAGELLCE7IAOKCKN6DJXV5RQW3GJJN7WDTKLLBKT46HWAEKGAVOMABUY";
+  const worker = "GDAY6BKXN462PT5XOG3KAO3RH6ZW3TSFUIMFAYNA5GIPY7TVT6GH7BXQ";
   const reward = 2500000n; // 0.25 USDC
 
   beforeEach(() => {

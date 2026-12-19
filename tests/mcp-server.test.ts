@@ -10,7 +10,7 @@ describe("TollgateMcpServer - LLM Tool Integration", () => {
   let gateway: X402Gateway;
 
   const agentWallet = "GAMTQVO67WYDPGBFANIHYF2D2N3YIIEFNMJXEVKCRFMJMA2Q5IZXBSAI";
-  const merchantWallet = "GAGELLCE7IAOKCKN6DJXV5RQW3GJJN7WDTKLLBKT46HWAEKGAVOMABUY";
+  const merchantWallet = "GDAY6BKXN462PT5XOG3KAO3RH6ZW3TSFUIMFAYNA5GIPY7TVT6GH7BXQ";
 
   beforeEach(() => {
     registry = new AgentRegistry();

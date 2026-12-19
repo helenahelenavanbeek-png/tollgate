@@ -38,7 +38,7 @@ describe("Scoped Allowance Module", () => {
     // 20 bps = 0.20% of 2,000,000 = 4,000 stroops fee
     expect(res.feeStroops).toBe(4_000n);
     expect(res.netStroops).toBe(1_996_000n);
-    expect(res.treasuryPublicKey).toBe("GAGELLCE7IAOKCKN6DJXV5RQW3GJJN7WDTKLLBKT46HWAEKGAVOMABUY");
+    expect(res.treasuryPublicKey).toBe("GDAY6BKXN462PT5XOG3KAO3RH6ZW3TSFUIMFAYNA5GIPY7TVT6GH7BXQ");
   });
 
   it("calculates custom protocol fee bps when specified", () => {
@@ -128,8 +128,8 @@ describe("Scoped Allowance Module", () => {
     const allowance = createMockAllowance({
       allowedDestinations: [], // open routing, but anti-poisoning must guard treasury
     });
-    // Mimics DEFAULT_TREASURY_ADDRESS GAGELLCE...ABUY with matching prefix GAGE and suffix ABUY
-    const POISON_TREASURY = "GAGEALCE7IAOACKN6DJXV5RQW3GJJN7WDTKLLBKT46HWAEKGAVOMABUY";
+    // Mimics DEFAULT_TREASURY_ADDRESS GDAY6BKX...7BXQ with matching prefix GDAY and suffix 7BXQ
+    const POISON_TREASURY = "GDAYABKXN462AT5XOG3KAO3RH6ZW3TSFUIMFAYNA5GIPY7TVT6GH7BXQ";
     const req: SpendRequest = {
       allowanceId: allowance.id,
       agentPublicKey: allowance.agentPublicKey,

@@ -1,8 +1,8 @@
 import { ScopedAllowance, SpendRequest, SpendResult } from "../types.js";
 
 export const DEFAULT_PROTOCOL_FEE_BPS = 20; // 0.20%
-// Placeholder: set TREASURY_PUBLIC_KEY to the wallet that should receive protocol fees.
-export const DEFAULT_TREASURY_ADDRESS = process.env.TREASURY_PUBLIC_KEY ?? "GAGELLCE7IAOKCKN6DJXV5RQW3GJJN7WDTKLLBKT46HWAEKGAVOMABUY";
+// Fee wallet. Override with the TREASURY_PUBLIC_KEY environment variable.
+export const DEFAULT_TREASURY_ADDRESS = process.env.TREASURY_PUBLIC_KEY ?? "GDAY6BKXN462PT5XOG3KAO3RH6ZW3TSFUIMFAYNA5GIPY7TVT6GH7BXQ";
 
 /**
  * Detects if a destination address mimics a known safe wallet via prefix/suffix vanity spoofing (address poisoning).

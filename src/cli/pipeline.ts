@@ -3,8 +3,8 @@ import { anchorReceipt, buildSpendReceipt, ReceiptAnchorProvider, AnchorOutcome 
 import { createAuditTrailProvider, AUDIT_TRAIL_MAINNET_URL, AUDIT_TRAIL_TESTNET_URL } from "../lib/audit-trail-provider.js";
 import { SpendRequest, SpendResult } from "../types.js";
 
-// Placeholder: set TREASURY_PUBLIC_KEY to the wallet that should receive protocol fees.
-export const DEFAULT_TREASURY_ADDRESS = process.env.TREASURY_PUBLIC_KEY ?? "GAGELLCE7IAOKCKN6DJXV5RQW3GJJN7WDTKLLBKT46HWAEKGAVOMABUY";
+// Fee wallet. Override with the TREASURY_PUBLIC_KEY environment variable.
+export const DEFAULT_TREASURY_ADDRESS = process.env.TREASURY_PUBLIC_KEY ?? "GDAY6BKXN462PT5XOG3KAO3RH6ZW3TSFUIMFAYNA5GIPY7TVT6GH7BXQ";
 export const DEFAULT_CONTRACT_ID = "CDY4PIQ263WGDMLOOOFXZSHSES4UJJVNHUTENR46LUCRVXYIFRY24EH7";
 export const DEFAULT_HORIZON_URL = "https://horizon-testnet.stellar.org";
 export const DEFAULT_PUBLIC_HORIZON_URL = "https://horizon.stellar.org";

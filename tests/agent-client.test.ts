@@ -35,7 +35,7 @@ describe("TollgateClient Core SDK Wrapper", () => {
     expect(result.remainingStroops).toBe(15_000_000n);
     expect(result.feeStroops).toBe(10_000n);
     expect(result.netStroops).toBe(4_990_000n);
-    expect(result.treasuryPublicKey).toBe("GAGELLCE7IAOKCKN6DJXV5RQW3GJJN7WDTKLLBKT46HWAEKGAVOMABUY");
+    expect(result.treasuryPublicKey).toBe("GDAY6BKXN462PT5XOG3KAO3RH6ZW3TSFUIMFAYNA5GIPY7TVT6GH7BXQ");
   });
 
   it("handles unknown allowance gracefully", () => {

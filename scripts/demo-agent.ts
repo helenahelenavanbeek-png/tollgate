@@ -11,7 +11,7 @@ async function runDemo() {
   console.log("================================================================================");
   console.log("Contract ID:      CDY4PIQ263WGDMLOOOFXZSHSES4UJJVNHUTENR46LUCRVXYIFRY24EH7");
   console.log("Network:          Stellar Testnet (Protocol 29)");
-  console.log("Treasury Address: GAGELLCE7IAOKCKN6DJXV5RQW3GJJN7WDTKLLBKT46HWAEKGAVOMABUY");
+  console.log("Treasury Address: GDAY6BKXN462PT5XOG3KAO3RH6ZW3TSFUIMFAYNA5GIPY7TVT6GH7BXQ");
   console.log("Protocol Fee:     20 bps (0.20% Automated On-Chain Routing)");
   console.log("--------------------------------------------------------------------------------\n");
 

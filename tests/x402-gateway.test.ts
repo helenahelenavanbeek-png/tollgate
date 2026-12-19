@@ -3,7 +3,7 @@ import { X402Gateway, PaymentAuthorizationHeader } from "../src/lib/x402-gateway
 
 describe("X402Gateway - Turnkey AI Micropayments", () => {
   let gateway: X402Gateway;
-  const merchantWallet = "GAGELLCE7IAOKCKN6DJXV5RQW3GJJN7WDTKLLBKT46HWAEKGAVOMABUY";
+  const merchantWallet = "GDAY6BKXN462PT5XOG3KAO3RH6ZW3TSFUIMFAYNA5GIPY7TVT6GH7BXQ";
   const defaultCost = 1000000n; // 0.1 USDC
 
   beforeEach(() => {
