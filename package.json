@@ -1,0 +1,53 @@
+{
+  "name": "@helenahelenavanbeek-png/tollgate",
+  "version": "0.1.0",
+  "description": "Autonomous AI Agent Scoped-Allowance & Micro-Settlement Protocol on Stellar & Soroban",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "tollgate": "dist/cli/mcp-stdio.js",
+    "tollgate-mcp": "dist/cli/mcp-stdio.js"
+  },
+  "files": [
+    "dist",
+    "smithery.yaml",
+    "smithery.json",
+    "glama.json",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit",
+    "demo": "tsx scripts/demo-agent.ts",
+    "demo:agent": "tsx scripts/demo-agent.ts",
+    "demo:receipt": "tsx scripts/demo-agent.ts --receipt",
+    "pipeline:settle": "tsx scripts/pipeline-settle.ts",
+    "pipeline:settle:mainnet": "tsx scripts/pipeline-settle-mainnet.ts",
+    "mcp:configure:claude": "tsx scripts/mcp-configure-claude.ts",
+    "security:check": "node scripts/security-audit.mjs"
+  },
+  "keywords": [
+    "stellar",
+    "soroban",
+    "ai-agents",
+    "micropayments",
+    "scoped-allowance",
+    "smart-contracts"
+  ],
+  "author": {
+    "name": "helenahelenavanbeek-png"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^13.1.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.4",
+    "vitest": "^2.1.0"
+  }
+}

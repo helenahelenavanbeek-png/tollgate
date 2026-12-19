@@ -1,0 +1,173 @@
+# Tollgate
+
+[![CI](https://github.com/helenahelenavanbeek-png/tollgate/actions/workflows/ci.yml/badge.svg)](https://github.com/helenahelenavanbeek-png/tollgate/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![TypeScript: Strict](https://img.shields.io/badge/TypeScript-Strict-3178C6.svg)](tsconfig.json)
+
+**Tollgate is a programmable spending account for AI agents on Stellar and Soroban. Set a budget, scope what an agent may pay for, and let it settle API calls on its own without ever holding your treasury key.**
+
+> **Status: pre-audit.** The smart contract has not had a third-party security audit. Use testnet until it has.
+
+---
+
+## Why it exists
+
+1. **Root keys are dangerous.** An agent that holds a full private key can be drained by one prompt injection.
+2. **Wallet popups break autonomy.** Browser wallets need a human click for every payment.
+3. **Gas makes micropayments impractical** on most chains, while a $0.0025 API call is routine on Stellar.
+4. **Soroban state expires.** Contract storage is archived unless its rent (TTL) is kept topped up.
+
+## How it works
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Owner as Owner / Treasury
+    participant Vault as Tollgate Soroban Vault
+    participant Agent as AI Agent
+    participant Service as API / Data Provider
+
+    Owner->>Vault: Grant scoped allowance (e.g. 10 USDC, 24h, approved destinations)
+    Vault-->>Agent: Session authorization
+    Agent->>Service: Request
+    Service-->>Agent: Result + invoice (e.g. 0.0025 USDC)
+    Agent->>Vault: Spend request (signed by session key)
+    Vault->>Vault: Check expiry, limits and destination
+    Vault->>Service: Settle payment
+```
+
+## Features
+
+- **Scoped allowances.** Time-limited, capped allowances with optional approved destinations and a per-transaction limit, enforced on-chain (`contracts/tollgate/src/lib.rs`) and mirrored in the SDK (`src/lib/scoped-allowance.ts`).
+- **Protocol fee.** Each spend can route a small fee (default 20 bps, capped at 5%) to a treasury wallet you choose.
+- **Proof-of-task escrow.** Funds are released only when a SHA-256 commitment matches (`conditional-escrow.ts` and the contract's escrow functions).
+- **HTTP 402 gateway.** Middleware that verifies on-chain settlement and blocks replayed nonces (`x402-gateway.ts`, `x402-pipeline.ts`, `x402-v2.ts`).
+- **Micro-streaming.** Pay-per-use calculations for metered APIs (`micro-stream.ts`).
+- **TTL keeper.** Calculates when contract rent needs extending (`ttl-keeper.ts`).
+- **Circuit breaker.** Admin `pause` and `unpause` to freeze all spending.
+- **Market and oracle guards.** Reflector price checks for staleness and deviation, plus AXIS order-book slippage checks.
+- **MCP server.** Exposes the above to Claude Desktop, Cursor and other agent runtimes.
+
+## Quick start
+
+Requires Node.js 20 or newer. The contract tests also need a Rust toolchain.
+
+```bash
+git clone https://github.com/helenahelenavanbeek-png/tollgate.git
+cd tollgate
+npm install
+npm test            # TypeScript tests
+npm run build
+cd contracts/tollgate && cargo test
+```
+
+## Configuration
+
+Copy `.env.example` to `.env` and set your own values. The defaults in the code are placeholders.
+
+| Variable | Purpose |
+| :--- | :--- |
+| `TREASURY_PUBLIC_KEY` | **Set this to your own wallet.** It receives protocol fees. |
+| `CONTRACT_ID` | Your deployed Tollgate contract. |
+| `STELLAR_NETWORK`, `HORIZON_URL`, `SOROBAN_RPC_URL` | Network endpoints (testnet by default). |
+| `AUDIT_TRAIL_TESTNET_URL`, `AUDIT_TRAIL_MAINNET_URL`, `RECEIPT_VERIFY_URL` | Your own receipt-anchoring service (optional, see below). |
+| `TOLLGATE_RECEIPTS=0` | Turn off pipeline receipts. |
+
+`scripts/deploy-testnet.ts` deploys the contract to testnet. Before the companion-contract tools can work, put your own deployed contract IDs in `src/lib/soroban-contracts.ts`.
+
+## SDK example
+
+```typescript
+import { TollgateClient, usdcToStroops } from "@helenahelenavanbeek-png/tollgate";
+
+const client = new TollgateClient();
+
+// 1. Give an agent a scoped allowance
+client.registerAllowance({
+  id: "agent-session-001",
+  ownerPublicKey: "GOWNER...",
+  agentPublicKey: "GAGENT...",
+  maxStroops: usdcToStroops("10.00"),
+  spentStroops: 0n,
+  validFrom: Math.floor(Date.now() / 1000),
+  validUntil: Math.floor(Date.now() / 1000) + 86400,
+  active: true,
+});
+
+// 2. The agent pays for one API call
+const result = client.spend({
+  allowanceId: "agent-session-001",
+  agentPublicKey: "GAGENT...",
+  destination: "GAPIPROVIDER...",
+  amountStroops: usdcToStroops("0.0025"),
+  timestamp: Math.floor(Date.now() / 1000),
+});
+
+console.log(result.code, result.remainingStroops);
+```
+
+## MCP server
+
+Add this to `claude_desktop_config.json` or your Cursor MCP settings once the package is published to npm:
+
+```json
+{
+  "mcpServers": {
+    "tollgate": {
+      "command": "npx",
+      "args": ["-y", "@helenahelenavanbeek-png/tollgate"]
+    }
+  }
+}
+```
+
+Until then, run `npm run build` and point `command` at `node` with `dist/cli/mcp-stdio.js`.
+
+Tools exposed:
+
+| Tool | What it does |
+| :--- | :--- |
+| `tollgate_discover_services`, `tollgate_register_service` | Find and register paid services. |
+| `tollgate_evaluate_spend` | Pre-check budget, expiry and address-poisoning risk. |
+| `tollgate_settle_x402_challenge` | Verify and settle an HTTP 402 payment challenge. |
+| `tollgate_get_oracle_price` | Oracle price with staleness and deviation guards. |
+| `tollgate_issue_agent_badge` | Build verification-credential metadata for an agent. |
+| `tollgate_sentinel_audit` | Scan a transaction for memo injection, bad addresses and cap breaches. |
+| `tollgate_swarm_node_status`, `tollgate_inference_escrow_status`, `tollgate_profit_vault_status` | Query companion contracts you have deployed. |
+
+## Optional receipts
+
+After a spend or a proof-of-task check you can build a canonical receipt and anchor only its SHA-256 hash to an audit-trail service. The receipt itself stays with you, and a failed anchor never blocks a payment (`anchorReceipt` returns `{ ok: false }`).
+
+```typescript
+import { anchorReceipt, buildSpendReceipt, createAuditTrailProvider } from "@helenahelenavanbeek-png/tollgate";
+
+const provider = createAuditTrailProvider(); // uses AUDIT_TRAIL_TESTNET_URL
+const receipt = buildSpendReceipt(request, result, { contractId: "CCONTRACT...", txHash });
+const anchored = await anchorReceipt(receipt, provider, { tag: "tollgate-spend" });
+```
+
+The pipeline helper `executeOnChainPipelineSpend` anchors a receipt after each settled spend by default. Turn that off with `TOLLGATE_RECEIPTS=0` or `anchorReceiptFlag: false`. The service URLs are placeholders, so point them at your own node first. Nothing is sent when `CI` or `VITEST` is set.
+
+## Project layout
+
+| Path | Contents |
+| :--- | :--- |
+| `contracts/tollgate/` | Soroban smart contract (Rust) and its tests |
+| `src/lib/` | Core library: allowances, escrow, x402, oracle, receipts |
+| `src/cli/` | MCP stdio server and pipeline helpers |
+| `src/sdk/` | `TollgateClient` |
+| `scripts/` | Deploy, demo and settlement scripts |
+| `tests/` | Vitest suites |
+| `docs/` | Browser simulator, manifesto and integration notes |
+
+## Documentation
+
+- [`RUNBOOK.md`](RUNBOOK.md): operations, circuit breaker and monitoring
+- [`SECURITY.md`](SECURITY.md): reporting vulnerabilities
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): development guidelines
+- [`BENCHMARKS.md`](BENCHMARKS.md), [`CHANGELOG.md`](CHANGELOG.md)
+
+## License
+
+Released under the [MIT License](LICENSE).

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+.env.local
+*.log
+.DS_Store
+.deployer_key.json
+.mainnet_agent_key.json
+*.key.json
+.*.key.json
+contracts/**/target/
+target/
+.agent_memory.json
+.*_memory*.json

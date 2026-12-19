@@ -1,0 +1,11 @@
+{
+  "$schema": "https://glama.ai/mcp/schema.json",
+  "name": "tollgate",
+  "displayName": "Tollgate MCP Server",
+  "description": "Stellar Soroban autonomous settlement, 24-agent earning fleet, x402 micropayment oracle, and SEP-50 reputation badges.",
+  "repository": "https://github.com/helenahelenavanbeek-png/tollgate",
+  "homepage": "https://helenahelenavanbeek-png.github.io/tollgate",
+  "entrypoint": "dist/cli/mcp-stdio.js",
+  "transport": "stdio",
+  "runtime": "node"
+}
