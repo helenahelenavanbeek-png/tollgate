@@ -4,7 +4,7 @@ import { usdcToStroops, stroopsToUsdc } from "../lib/micro-stream.js";
 import { AnchorOutcome, ReceiptAnchorProvider, anchorReceipt, buildSpendReceipt } from "../lib/receipts.js";
 
 /** Tollgate's testnet deployment (deployment.testnet.json). */
-export const SANDBOX_CONTRACT_ID = "CDY4PIQ263WGDMLOOOFXZSHSES4UJJVNHUTENR46LUCRVXYIFRY24EH7";
+export const SANDBOX_CONTRACT_ID = "CCNOW5JLIIRKHEP72REX3C42I3JHI46IBX2GBLKVSN33I3CUGPTPLX52";
 
 /** Tag on sandbox receipts, so nobody reads them as a real on-chain spend. */
 export const SANDBOX_RECEIPT_TAG = "tollgate-sandbox";

@@ -5,7 +5,7 @@ import { SpendRequest, SpendResult } from "../types.js";
 
 // Fee wallet. Override with the TREASURY_PUBLIC_KEY environment variable.
 export const DEFAULT_TREASURY_ADDRESS = process.env.TREASURY_PUBLIC_KEY ?? "GDAY6BKXN462PT5XOG3KAO3RH6ZW3TSFUIMFAYNA5GIPY7TVT6GH7BXQ";
-export const DEFAULT_CONTRACT_ID = "CDY4PIQ263WGDMLOOOFXZSHSES4UJJVNHUTENR46LUCRVXYIFRY24EH7";
+export const DEFAULT_CONTRACT_ID = "CCNOW5JLIIRKHEP72REX3C42I3JHI46IBX2GBLKVSN33I3CUGPTPLX52";
 export const DEFAULT_HORIZON_URL = "https://horizon-testnet.stellar.org";
 export const DEFAULT_PUBLIC_HORIZON_URL = "https://horizon.stellar.org";
 

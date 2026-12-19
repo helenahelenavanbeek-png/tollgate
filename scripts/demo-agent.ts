@@ -9,7 +9,7 @@ async function runDemo() {
   console.log("================================================================================");
   console.log("🚂 TOLLGATE: AUTONOMOUS AI AGENT MICRO-SETTLEMENT PROTOCOL (SOROBAN / STELLAR)");
   console.log("================================================================================");
-  console.log("Contract ID:      CDY4PIQ263WGDMLOOOFXZSHSES4UJJVNHUTENR46LUCRVXYIFRY24EH7");
+  console.log("Contract ID:      CCNOW5JLIIRKHEP72REX3C42I3JHI46IBX2GBLKVSN33I3CUGPTPLX52");
   console.log("Network:          Stellar Testnet (Protocol 29)");
   console.log("Treasury Address: GDAY6BKXN462PT5XOG3KAO3RH6ZW3TSFUIMFAYNA5GIPY7TVT6GH7BXQ");
   console.log("Protocol Fee:     20 bps (0.20% Automated On-Chain Routing)");
