@@ -2,9 +2,9 @@
 
 Tollgate enforces strict zero-trust security invariants across all Soroban contracts, TypeScript SDKs, and multi-agent settlement tools.
 
-## 🛡️ Automated PR Security Audits via AgentSentinel
+## 🛡️ Tollgate Sentinel Security Gate
 
-Every pull request and commit submitted to the `tollgate-hq/tollgate` repository is automatically audited by the [AgentSentinel AI Security Gate](https://github.com/marketplace/actions/agentsentinel-ai-security-gate).
+Every pull request and commit submitted to the `tollgate-hq/tollgate` repository runs through CI (type-check and tests), and every agent transaction can be pre-flight audited with the built-in `tollgate_sentinel_audit` MCP tool.
 
 ### Invariant Checks Enforced:
 1. **Destructive Shell Command Quarantine:** Prevents unconstrained bash/shell executions.

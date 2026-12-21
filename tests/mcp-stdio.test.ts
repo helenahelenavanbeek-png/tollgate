@@ -97,7 +97,7 @@ describe("Tollgate MCP Tools Suite", () => {
 
     server.registerTool({
       name: "tollgate_sentinel_audit",
-      description: "AgentSentinel Zero-Trust AI Agent Security Gate",
+      description: "Tollgate Sentinel pre-flight transaction security gate",
       inputSchema: z.object({
         agentPublicKey: z.string(),
         targetContractOrAddress: z.string(),
