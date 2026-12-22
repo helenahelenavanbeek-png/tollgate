@@ -785,10 +785,10 @@
       <!-- Integrated Soroban Protocol 30 Companion Contracts -->
       <section class="portal-card" style="margin-top: 36px; padding: 26px; background: rgba(11, 16, 27, 0.85); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 16px;">
         <h3 style="margin: 0 0 12px 0; font-size: 1.2rem; color: #38bdf8;">
-          Integrated Soroban Testnet Companion Contracts
+          Optional Companion Contract Clients (experimental)
         </h3>
         <p style="color: #94a3b8; font-size: 0.92rem; line-height: 1.6; margin: 0 0 20px 0;">
-          Tollgate Core Vault v0.2.0 can talk to three companion Soroban testnet contracts (deployed separately from this repo; see README) via <code>SorobanContractsClient</code> and MCP tools:
+          The SDK and MCP server include clients for three optional companion contracts. They are experimental: the addresses in <code>src/lib/soroban-contracts.ts</code> are not verified as deployed, so deploy your own and update the IDs before using these tools. The core vault above does not depend on them.
         </p>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">
@@ -797,7 +797,6 @@
             <p style="color: #94a3b8; font-size: 0.84rem; line-height: 1.5; margin: 8px 0 12px 0;">
               Hierarchical parent-to-child sub-allowance delegation tree with single-tx <code>freeze_subtree</code> kill switch.
             </p>
-            <a href="https://stellar.expert/explorer/testnet/contract/CB7DCP22CSTYK52W66T76PPSD34DG7GDBAZ6IXDKMMYRQHNLV32KQ6AU" target="_blank" style="color: #38bdf8; font-size: 0.82rem; font-weight: 600; text-decoration: none;">Inspect on StellarExpert &nearr;</a>
           </div>
 
           <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 12px; padding: 18px;">
@@ -805,7 +804,6 @@
             <p style="color: #94a3b8; font-size: 0.84rem; line-height: 1.5; margin: 8px 0 12px 0;">
               Zero-exposure Ed25519 attested encrypted-delivery escrow verifying prompt and ciphertext digests.
             </p>
-            <a href="https://stellar.expert/explorer/testnet/contract/CDRHNAVJMWVFJ24W3ELUYUMVSXW6ZNLII3T63PCHU6RIBIIGYRDGZXQV" target="_blank" style="color: #10b981; font-size: 0.82rem; font-weight: 600; text-decoration: none;">Inspect on StellarExpert &nearr;</a>
           </div>
 
           <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(192, 132, 252, 0.25); border-radius: 12px; padding: 18px;">
@@ -813,7 +811,6 @@
             <p style="color: #94a3b8; font-size: 0.84rem; line-height: 1.5; margin: 8px 0 12px 0;">
               Atomic post-condition vault enforcing <code>after_bal >= before_bal + min_profit</code> rollback safety.
             </p>
-            <a href="https://stellar.expert/explorer/testnet/contract/CCFMVL7CRQX6TR5XIZ4B3LQWYEVL44EF4ZEUZKZQX4BC5CH2CJTRC3G3" target="_blank" style="color: #c084fc; font-size: 0.82rem; font-weight: 600; text-decoration: none;">Inspect on StellarExpert &nearr;</a>
           </div>
         </div>
       </section>
