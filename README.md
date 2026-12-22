@@ -33,6 +33,17 @@
 
 The simulator page in `docs/` is an in-browser demo with sample values. It sends no transactions and fetches no live prices.
 
+## Vault contract calls on testnet (limits enforced on-chain)
+
+These transactions call the deployed vault contract directly. Steps and commands are in [docs/ONCHAIN_PROOF.md](docs/ONCHAIN_PROOF.md).
+
+| Step | Transaction |
+| :--- | :--- |
+| Owner approves the vault to move up to 10 XLM | [`1977d3b9...687e`](https://stellar.expert/explorer/testnet/tx/1977d3b9e882a126ebf6c07579214dc8e63d3acbc172099dbe21e7924153687e) |
+| Owner grants an allowance to an agent: 5 XLM total, 1 XLM per payment, shop address only | [`fdb7ca85...9df8`](https://stellar.expert/explorer/testnet/tx/fdb7ca85088b8c319ead113a395b7c44cc8c5289dd72d87fee0164be1f0c9df8) |
+| Agent pays the shop 1 XLM through `execute_spend`: 0.998 XLM to the shop, 0.002 XLM fee to the treasury | [`1e7f33a8...a2d5`](https://stellar.expert/explorer/testnet/tx/1e7f33a8d99833f1a724f595c439cc8186c4e55bae0c4e259a970b19fdb9a2d5) |
+
+Two payments were also refused by the contract. The CLI rejects them during simulation, so they appear in the terminal and not as on-chain transactions: a 2 XLM payment returned `Error #21` (PerTxLimitExceeded), and a payment to a receiver that is not the allowed shop returned `Error #20` (DestinationNotAllowed).
 ## Who it is for
 
 Developers who run AI agents that pay for APIs and data. Tollgate gives each agent a capped, expiring, destination-scoped allowance instead of a private key. Stellar fits because fees are tiny, so a $0.0025 call is economical to settle.
