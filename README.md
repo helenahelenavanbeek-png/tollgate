@@ -58,7 +58,7 @@ npm run demo
 
 ## Companion contracts
 
-`src/lib/soroban-contracts.ts` also lists three optional companion testnet contracts (swarm allowance, inference escrow, profit vault). Their source is not in this repository, and the core vault above does not depend on them.
+`src/lib/soroban-contracts.ts` also lists three optional companion contract clients (swarm allowance, inference escrow, profit vault). Their source is not in this repository and their addresses are not verified: for example the profit vault ID returns "Contract not found" on stellar.expert. Deploy your own and update the IDs before using those three MCP tools. The core vault above does not depend on them.
 
 ## How it works
 
