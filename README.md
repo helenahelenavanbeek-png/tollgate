@@ -23,6 +23,8 @@
 
 ## Proof on Stellar (testnet)
 
+**Demo video:** https://youtu.be/ooV5oWTlHG8
+
 | Item | Value |
 | :--- | :--- |
 | Tollgate vault contract | [`CCNOW5JLIIRKHEP72REX3C42I3JHI46IBX2GBLKVSN33I3CUGPTPLX52`](https://stellar.expert/explorer/testnet/contract/CCNOW5JLIIRKHEP72REX3C42I3JHI46IBX2GBLKVSN33I3CUGPTPLX52) |
