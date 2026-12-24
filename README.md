@@ -50,7 +50,7 @@ Two payments were also refused by the contract. The CLI rejects them during simu
 
 Developers who run AI agents that pay for APIs and data. Tollgate gives each agent a capped, expiring, destination-scoped allowance instead of a private key. Stellar fits because fees are tiny, so a $0.0025 call is economical to settle.
 
-## Try it in three commands
+## How to run
 
 ```bash
 npm install
